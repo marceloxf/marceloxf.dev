@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcelo Ferreira — marceloxf</title>
+  <meta name="description" content="Marcelo Ferreira (marceloxf) — Software Development Student in Portugal. Turning everyday problems into useful software." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="#" class="mono handle">marceloxf</a>
+      </div>
+      <div class="topbar-right mono">
+        <span class="clock-wrap">
+          <span>SETUBAL, PT</span>
+          <span class="sep">/</span>
+          <time id="pt-clock" datetime="">--:--:--</time>
+        </span>
+        <button type="button" class="top-btn mono" id="lang-toggle-btn" aria-label="Switch language">
+          PT
+        </button>
+        <button type="button" class="top-btn mono" id="theme-toggle-btn" aria-label="Toggle color theme">
+          LIGHT
+        </button>
+        <button type="button" class="top-btn mono" id="open-cmd-btn" aria-label="Open command menu">
+          CTRL K
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Marcelo Ferreira</h1>
+      <p class="lead" data-i18n="hero.lead">
+        Software Development Student based in Portugal.
+        Turning everyday problems into useful software.
+      </p>
+      <div class="hero-meta mono">
+        <span>C# &amp; .NET</span>
+        <span class="sep">/</span>
+        <span>Desktop &amp; Mobile</span>
+      </div>
+    </section>
+
+    <!-- 01 / About -->
+    <section class="grid-section" id="about">
+      <div class="section-label mono" data-i18n="about.label">01 / ABOUT</div>
+      <div class="section-body">
+        <p data-i18n="about.body">
+          Software development student at the Polytechnic University of Setúbal.
+          I learn best by building tools I actually use — from native Windows utilities
+          and Smart TV automation to cross-platform mobile apps.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 / Work (Live-synced with GitHub API) -->
+    <section class="grid-section" id="work">
+      <div class="section-label mono">
+        <span data-i18n="work.label">02 / WORK</span>
+        <span id="repo-sync-note" class="sub-label">GITHUB LIVE</span>
+      </div>
+      <div class="section-body">
+        <div id="projects-list" class="project-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 03 / Now -->
+    <section class="grid-section" id="now">
+      <div class="section-label mono">
+        <span data-i18n="now.label">03 / NOW</span>
+        <span class="sub-label">NOV 2026</span>
+      </div>
+      <div class="section-body">
+        <ul class="now-list">
+          <li data-i18n-html="now.item1">Maintaining <a class="inline-link" href="https://github.com/marceloxf/CouchSwitch" target="_blank" rel="noopener noreferrer">CouchSwitch</a> and planning multi-monitor &amp; WebOS/Tizen support.</li>
+          <li data-i18n-html="now.item2">Working with my classmates on <a class="inline-link" href="https://github.com/marceloxf/Limbus-Company-Wiki" target="_blank" rel="noopener noreferrer">Limbus-Company-Wiki</a> for our Mobile Application Programming (PAM) course at the Polytechnic University of Setúbal.</li>
+          <li data-i18n="now.item3">Self-hosting personal web projects and learning low-level Windows &amp; networking APIs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 / Setup -->
+    <section class="grid-section" id="setup">
+      <div class="section-label mono" data-i18n="setup.label">04 / SETUP</div>
+      <div class="section-body">
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="spec-key mono">CPU</span>
+            <span class="spec-val">AMD Ryzen 7 5700X3D</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key mono">GPU</span>
+            <span class="spec-val">AMD Radeon RX 6800 XT (16GB)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key mono" data-i18n="setup.memory">MEMORY</span>
+            <span class="spec-val">32 GB DDR4 @ 3600MHz</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key mono" data-i18n="setup.desk">DESK</span>
+            <span class="spec-val">AOC 25G4S — 1080p @ 300Hz</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key mono" data-i18n="setup.couch">COUCH</span>
+            <span class="spec-val">TCL 43C655 — 4K @ 60Hz</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key mono" data-i18n="setup.peripherals">PERIPHERALS</span>
+            <span class="spec-val">Polar 65HE / Lamzu Atlantis Mini Champions Edition / Kurosun Samurai</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key mono">SIMRIG</span>
+            <span class="spec-val">Fanatec CSL DD (8Nm) / CSL Pedals Load Cell / SHH Shifter Thorn / GT Omega ART</span>
+          </div>
+          <div class="spec-row spec-row-interactive" id="pixel-preview-row" tabindex="0" role="button" aria-label="Preview Google Pixel 10 Pro XL clip">
+            <span class="spec-key mono" data-i18n="setup.mobile">MOBILE</span>
+            <span class="spec-val spec-val-with-tag">
+              <span>Google Pixel 10 Pro XL</span>
+              <span class="preview-tag mono" data-i18n="setup.preview">PREVIEW</span>
+            </span>
+            <div class="pixel-preview-card" id="pixel-preview-card" aria-hidden="true">
+              <video
+                id="pixel-preview-video"
+                src="assets/pixel10.mp4"
+                poster="assets/pixel10-poster.jpg"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Contact -->
+    <section class="grid-section" id="contact">
+      <div class="section-label mono" data-i18n="contact.label">05 / CONTACT</div>
+      <div class="section-body">
+        <div class="contact-list">
+          <a class="contact-row" href="https://github.com/marceloxf" target="_blank" rel="noopener noreferrer">
+            <span class="contact-key mono">GITHUB</span>
+            <span class="contact-val">github.com/marceloxf</span>
+            <span class="arrow mono">&#8599;</span>
+          </a>
+          <button type="button" class="contact-row contact-btn" id="copy-email-btn" data-email="marcelo@marceloxf.dev">
+            <span class="contact-key mono">EMAIL</span>
+            <span class="contact-val">marcelo@marceloxf.dev</span>
+            <span class="arrow mono" id="copy-email-state">COPY</span>
+          </button>
+          <a class="contact-row" href="https://steamcommunity.com/id/marceloxf" target="_blank" rel="noopener noreferrer" id="steam-link">
+            <span class="contact-key mono">STEAM</span>
+            <span class="contact-val">steamcommunity.com/id/marceloxf</span>
+            <span class="arrow mono">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mono">
+      <span>&copy; <span id="year"></span> Marcelo Ferreira</span>
+      <span data-i18n="footer.hint">Press CTRL+K for commands</span>
+    </footer>
+  </div>
+
+  <!-- Minimalist Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-input-row">
+        <span class="cmd-prompt mono">&gt;</span>
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input mono"
+          placeholder="Type a command, section, or project..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="cmd-esc mono">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+      <div class="cmd-footer mono">
+        <span data-i18n="cmd.navigate">&#8593;&#8595; navigate</span>
+        <span data-i18n="cmd.select">&#8629; select</span>
+        <span data-i18n="cmd.close">esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Replace with your domain once claimed (e.g., marceloxf.dev)
+marceloxf.dev, www.marceloxf.dev {
+    root * /var/www/marceloxf-portfolio
+    file_server
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}
