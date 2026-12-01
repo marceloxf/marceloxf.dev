@@ -301,6 +301,14 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function safeHttpsUrl(url, fallback) {
+  try {
+    const parsed = new URL(String(url));
+    if (parsed.protocol === 'https:') return parsed.href;
+  } catch {}
+  return fallback;
+}
+
 const PROJECT_PREVIEWS = {
   couchswitch: 'assets/couchswitch-preview.png'
 };
@@ -314,20 +322,23 @@ function renderProjects(repos) {
   container.innerHTML = '';
 
   repos.forEach((repo) => {
-    const year = repo.updated_at ? new Date(repo.updated_at).getFullYear() : '';
+    const parsedYear = repo.updated_at ? new Date(repo.updated_at).getFullYear() : NaN;
+    const year = Number.isFinite(parsedYear) ? String(parsedYear) : '';
     const lang = repo.language || 'Code';
-    const stars = repo.stargazers_count > 0 ? `<span>${repo.stargazers_count}★</span>` : '';
-    const key = repo.name.toLowerCase();
-    const description =
-      strings.projectDescriptions[key] || repo.description || strings.repoFallbackDesc;
-    const previewSrc = PROJECT_PREVIEWS[key];
+    const starCount = Number(repo.stargazers_count) || 0;
+    const stars = starCount > 0 ? `<span>${starCount}★</span>` : '';
+    const key = String(repo.name || '').toLowerCase();
+    const description = Object.hasOwn(strings.projectDescriptions, key)
+      ? strings.projectDescriptions[key]
+      : repo.description || strings.repoFallbackDesc;
+    const previewSrc = Object.hasOwn(PROJECT_PREVIEWS, key) ? PROJECT_PREVIEWS[key] : '';
     const previewHtml = previewSrc
       ? `<div class="project-preview-card" aria-hidden="true"><img src="${previewSrc}" alt="${escapeHtml(repo.name)} preview" loading="lazy" /></div>`
       : '';
 
     const link = document.createElement('a');
     link.className = 'project-item';
-    link.href = repo.html_url;
+    link.href = safeHttpsUrl(repo.html_url, `https://github.com/${GITHUB_USER}`);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
 
@@ -337,7 +348,7 @@ function renderProjects(repos) {
         <span class="project-meta mono">
           <span>${escapeHtml(lang)}</span>
           ${stars}
-          <span>${year}</span>
+          <span>${escapeHtml(year)}</span>
           <span class="project-arrow">&#8599;</span>
         </span>
       </div>
@@ -393,7 +404,12 @@ function getAllCommands() {
   const projectCommands = currentProjects.map((repo) => ({
     label: repo.name,
     tag: repo.language || strings.cmdTags.project,
-    run: () => window.open(repo.html_url, '_blank', 'noopener,noreferrer')
+    run: () =>
+      window.open(
+        safeHttpsUrl(repo.html_url, `https://github.com/${GITHUB_USER}`),
+        '_blank',
+        'noopener,noreferrer'
+      )
   }));
 
   return [
