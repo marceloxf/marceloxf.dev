@@ -108,7 +108,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     },
     projectDescriptions: {
       couchswitch:
-        'Turn a Windows PC into a 1-click living room console for any TV with Virtual HDMI-CEC, exclusive Win32 display switching, CoreAudio routing, and hardware-aware game optimization.',
+        'Turn a Linux or Windows PC into a 1-click living room console for any TV with Virtual HDMI-CEC, exclusive display switching, native audio routing, and hardware-aware game optimization.',
       'limbus-company-wiki':
         'Mobile companion app for Limbus Company: Identity & E.G.O catalog, teambuilder with shake-to-randomize, and maintenance alerts. Academic coursework for Mobile Application Programming (CTeSP-TPSI).'
     }
@@ -179,7 +179,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     },
     projectDescriptions: {
       couchswitch:
-        'Transforma um PC Windows numa consola de sala com 1 clique para qualquer TV, com HDMI-CEC virtual, troca exclusiva de ecrã Win32, encaminhamento CoreAudio e otimização de jogos adaptada ao hardware.',
+        'Transforma um PC Linux ou Windows numa consola de sala com 1 clique para qualquer TV, com HDMI-CEC virtual, troca exclusiva de ecrã, encaminhamento nativo de áudio e otimização de jogos adaptada ao hardware.',
       'limbus-company-wiki':
         'App móvel de suporte para Limbus Company: catálogo de Identities e E.G.O, teambuilder com shake-to-randomize e alertas de manutenção. Projeto académico de Programação de Aplicações Móveis (CTeSP-TPSI).'
     }

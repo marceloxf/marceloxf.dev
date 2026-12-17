@@ -46,7 +46,7 @@ export const FALLBACK_PROJECTS: ProjectRepo[] = [
   {
     name: 'CouchSwitch',
     description:
-      'Turn a Windows PC into a 1-click living room console for any TV with Virtual HDMI-CEC, exclusive Win32 display switching, CoreAudio routing, and hardware-aware game optimization.',
+      'Turn a Linux or Windows PC into a 1-click living room console for any TV with Virtual HDMI-CEC, exclusive display switching, native audio routing, and hardware-aware game optimization.',
     language: 'C#',
     html_url: `https://github.com/${GITHUB_USER}/CouchSwitch`,
     stargazers_count: 0,
