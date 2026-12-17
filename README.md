@@ -4,18 +4,26 @@ Source code for my personal website, live at [marceloxf.dev](https://marceloxf.d
 
 ## Overview
 
-Built with plain HTML, CSS, and JavaScript — no frameworks, no bundlers, and no external runtime dependencies.
+Built with [Astro](https://astro.build) (static output) and zero runtime frameworks.
 
 - Monochrome editorial layout with dark / light theme persistence
 - Bilingual support (English default, European Portuguese toggle)
 - Keyboard-driven command palette (`Ctrl+K`)
 - Live project sync via the GitHub API
-- Self-hosted on Ubuntu with Caddy and Cloudflare
+- Self-hosted on Ubuntu with Caddy (`dist/`) and Cloudflare
 
-## Local Preview
-
-Open `index.html` directly in a browser, or serve the folder locally:
+## Development
 
 ```bash
-python -m http.server 8080
+npm install
+npm run dev
 ```
+
+## Production Build
+
+```bash
+npm ci
+npm run build
+```
+
+Static output is generated in `dist/` and deployed directly to Caddy's web root.

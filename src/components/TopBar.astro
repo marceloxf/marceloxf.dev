@@ -1,0 +1,25 @@
+---
+import { GITHUB_USER } from '../data/site';
+---
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="#" class="mono handle">{GITHUB_USER}</a>
+  </div>
+  <div class="topbar-right mono">
+    <span class="clock-wrap">
+      <span>SETUBAL, PT</span>
+      <span class="sep">/</span>
+      <time id="pt-clock" datetime="">--:--:--</time>
+    </span>
+    <button type="button" class="top-btn mono" id="lang-toggle-btn" aria-label="Switch language">
+      PT
+    </button>
+    <button type="button" class="top-btn mono" id="theme-toggle-btn" aria-label="Toggle color theme">
+      LIGHT
+    </button>
+    <button type="button" class="top-btn mono" id="open-cmd-btn" aria-label="Open command menu">
+      CTRL K
+    </button>
+  </div>
+</header>

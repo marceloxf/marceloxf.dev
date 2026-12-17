@@ -1,0 +1,42 @@
+---
+import { CONTACT_EMAIL, GITHUB_USER, STEAM_URL } from '../data/site';
+---
+
+<section class="grid-section" id="contact">
+  <div class="section-label mono" data-i18n="contact.label">05 / CONTACT</div>
+  <div class="section-body">
+    <div class="contact-list">
+      <a
+        class="contact-row"
+        href={`https://github.com/${GITHUB_USER}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="contact-key mono">GITHUB</span>
+        <span class="contact-val">github.com/{GITHUB_USER}</span>
+        <span class="arrow mono">&#8599;</span>
+      </a>
+      <button
+        type="button"
+        class="contact-row contact-btn"
+        id="copy-email-btn"
+        data-email={CONTACT_EMAIL}
+      >
+        <span class="contact-key mono">EMAIL</span>
+        <span class="contact-val">{CONTACT_EMAIL}</span>
+        <span class="arrow mono" id="copy-email-state">COPY</span>
+      </button>
+      <a
+        class="contact-row"
+        href={STEAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        id="steam-link"
+      >
+        <span class="contact-key mono">STEAM</span>
+        <span class="contact-val">steamcommunity.com/id/{GITHUB_USER}</span>
+        <span class="arrow mono">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</section>

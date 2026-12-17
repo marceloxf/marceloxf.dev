@@ -1,0 +1,43 @@
+---
+import { SETUP_SPECS } from '../data/site';
+---
+
+<section class="grid-section" id="setup">
+  <div class="section-label mono" data-i18n="setup.label">04 / SETUP</div>
+  <div class="section-body">
+    <div class="spec-list">
+      {SETUP_SPECS.map((spec) => (
+        <div class="spec-row">
+          <span class="spec-key mono" data-i18n={spec.i18nKey}>
+            {spec.key}
+          </span>
+          <span class="spec-val">{spec.value}</span>
+        </div>
+      ))}
+      <div
+        class="spec-row spec-row-interactive"
+        id="pixel-preview-row"
+        tabindex="0"
+        role="button"
+        aria-label="Preview Google Pixel 10 Pro XL clip"
+      >
+        <span class="spec-key mono" data-i18n="setup.mobile">MOBILE</span>
+        <span class="spec-val spec-val-with-tag">
+          <span>Google Pixel 10 Pro XL</span>
+          <span class="preview-tag mono" data-i18n="setup.preview">PREVIEW</span>
+        </span>
+        <div class="pixel-preview-card" id="pixel-preview-card" aria-hidden="true">
+          <video
+            id="pixel-preview-video"
+            src="/assets/pixel10.mp4"
+            poster="/assets/pixel10-poster.jpg"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

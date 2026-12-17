@@ -136,17 +136,6 @@ a {
   font-size: 1.1rem;
   line-height: 1.65;
   color: var(--muted);
-  margin-bottom: 26px;
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--faint);
-  text-transform: uppercase;
 }
 
 /* Editorial 2-Column Sections */
